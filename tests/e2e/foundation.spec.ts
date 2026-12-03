@@ -441,13 +441,21 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 		expect(consoleErrors).toEqual([]);
 	});
 
-	test('renders custom branded 404 Not Found state for unknown routes', async ({
+	test('renders custom branded 404 Not Found and 403 Forbidden states', async ({
 		page,
 	}) => {
 		await page.goto('/non-existent-armoniq-route');
 
 		await expect(
 			page.getByRole('heading', { level: 1, name: /Page not found/i }),
+		).toBeVisible();
+		await expect(
+			page.getByRole('link', { name: /Return to Homepage/i }),
+		).toBeVisible();
+
+		await page.goto('/forbidden');
+		await expect(
+			page.getByRole('heading', { level: 1, name: /Access denied/i }),
 		).toBeVisible();
 		await expect(
 			page.getByRole('link', { name: /Return to Homepage/i }),

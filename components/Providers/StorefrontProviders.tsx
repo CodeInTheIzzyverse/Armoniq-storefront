@@ -93,6 +93,14 @@ function StorefrontRuntimeEffects() {
 					});
 				}
 			},
+			onForbidden: () => {
+				addToast({
+					title: 'Access denied',
+					description:
+						'You do not have permission to perform this action.',
+					variant: 'warning',
+				});
+			},
 		});
 	}, [addToast, markSessionExpired, queryClient]);
 

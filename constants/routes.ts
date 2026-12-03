@@ -12,6 +12,7 @@ export const STORE_ROUTES = {
 	PRIVACY: '/privacy',
 	TERMS: '/terms',
 	SHIPPING: '/shipping',
+	FORBIDDEN: '/forbidden',
 	LOGIN: '/login',
 	REGISTER: '/register',
 	VERIFY_EMAIL: '/verify-email',
