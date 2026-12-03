@@ -2,75 +2,63 @@
 @use 'mixins' as *;
 
 @layer components {
-	.sf-foundation-hero {
-		position: relative;
-		padding: $space-8 $space-6;
-		border-radius: $radius-2xl;
-		background-color: var(--surface-card);
-		background-image: var(--gradient-brand-soft);
-		border: 1px solid var(--border-subtle);
-		box-shadow: var(--shadow-md);
-		overflow: clip;
+	.sf-home {
+		display: flex;
+		flex-direction: column;
+	}
 
-		@include respond-to('md') {
-			padding: $space-12 $space-10;
+	.sf-home-section__header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: $space-3;
+		margin-block-end: $space-6;
+
+		@include respond-to('sm') {
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: space-between;
 		}
 	}
 
-	.sf-foundation-badge {
+	.sf-home-section__heading-group {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: $space-2;
+
+		h2 {
+			margin: 0;
+		}
+	}
+
+	.sf-home-section__eyebrow {
 		display: inline-flex;
 		align-items: center;
-		gap: $space-2;
-		padding: 0.35rem 0.9rem;
+		gap: 0.35rem;
+		padding: 0.28rem 0.72rem;
 		border-radius: $radius-pill;
 		background-color: var(--surface-elevated);
-		border: 1px solid var(--border-strong);
-		font-size: 0.75rem;
+		border: 1px solid var(--border-subtle);
+		font-size: 0.72rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--color-accent);
 	}
 
-	.sf-foundation-subtitle {
-		max-inline-size: 42rem;
-		font-size: clamp(1rem, 0.92rem + 0.35vw, 1.18rem);
-	}
-
-	.sf-foundation-card {
-		padding: $space-6;
-		@include card-surface($radius-lg);
-		display: flex;
-		flex-direction: column;
-		gap: $space-3;
-		transition:
-			transform $duration-fast $ease-standard,
-			border-color $duration-fast $ease-standard;
+	.sf-home-section__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
+		white-space: nowrap;
 
 		&:hover {
-			transform: translateY(-2px);
-			border-color: var(--color-accent);
+			text-decoration: underline;
 		}
-	}
-
-	.sf-foundation-card__icon {
-		inline-size: 2.75rem;
-		block-size: 2.75rem;
-		border-radius: $radius-md;
-		background-color: var(--brand-indigo-600);
-		background-image: var(--gradient-brand);
-		color: #ffffff;
-		@include flex-center;
-	}
-
-	.sf-foundation-card__title {
-		font-size: 1.05rem;
-		font-weight: 700;
-		color: var(--text-primary);
-	}
-
-	.sf-foundation-card__copy {
-		font-size: 0.9rem;
-		color: var(--text-secondary);
 	}
 }

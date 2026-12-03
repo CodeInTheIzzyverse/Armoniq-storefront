@@ -1,0 +1,146 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+@layer components {
+	.sf-banners-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $space-5;
+
+		@include respond-to('md') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.sf-banners-grid--single {
+		@include respond-to('md') {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.sf-banner-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		min-block-size: 16rem;
+		padding: $space-6;
+		border-radius: $radius-2xl;
+		border: 1px solid var(--border-subtle);
+		background:
+			radial-gradient(
+				circle at 80% 20%,
+				rgba(236, 72, 153, 0.35),
+				transparent 45%
+			),
+			linear-gradient(135deg, #171c36 0%, #312e81 100%);
+		overflow: clip;
+		text-decoration: none;
+		box-shadow: var(--shadow-md);
+		transition:
+			transform $duration-fast $ease-standard,
+			border-color $duration-fast $ease-standard;
+
+		&:hover {
+			transform: translateY(-2px);
+			border-color: var(--brand-magenta-500);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			&:hover {
+				transform: none;
+			}
+		}
+
+		@include respond-to('md') {
+			min-block-size: 18rem;
+			padding: $space-8;
+		}
+	}
+
+	.sf-banner-card--featured {
+		@include respond-to('md') {
+			min-block-size: 20rem;
+			padding: $space-10;
+		}
+	}
+
+	.sf-banner-card__image {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		transition: transform $duration-base $ease-standard;
+
+		.sf-banner-card:hover & {
+			transform: scale(1.03);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.sf-banner-card:hover & {
+				transform: none;
+			}
+		}
+	}
+
+	.sf-banner-card__scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			95deg,
+			rgba(9, 11, 20, 0.88) 0%,
+			rgba(9, 11, 20, 0.58) 58%,
+			rgba(9, 11, 20, 0.28) 100%
+		);
+	}
+
+	.sf-banner-card__content {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: $space-3;
+		max-inline-size: 32rem;
+	}
+
+	.sf-banner-card__pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.28rem 0.7rem;
+		border-radius: $radius-pill;
+		background: var(--gradient-brand);
+		color: #ffffff;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.sf-banner-card__title {
+		margin: 0;
+		font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+		font-weight: 800;
+		color: #f8fafc;
+		line-height: 1.18;
+	}
+
+	.sf-banner-card__description {
+		margin: 0;
+		font-size: 0.92rem;
+		color: #cbd5e1;
+		@include line-clamp(2);
+	}
+
+	.sf-banner-card__cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-block-start: $space-1;
+		font-size: 0.88rem;
+		font-weight: 700;
+		color: #ffffff;
+	}
+}
