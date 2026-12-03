@@ -217,20 +217,17 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 				body: JSON.stringify(MOCK_BANNERS),
 			}),
 		);
-		await page.route('**/api/v1/blog/choosing-first-tube-amplifier', (route) =>
-			route.fulfill({
+		await page.route('**/api/v1/blog**', (route) => {
+			const isSinglePost = route
+				.request()
+				.url()
+				.includes('choosing-first-tube-amplifier');
+			return route.fulfill({
 				status: 200,
 				contentType: 'application/json',
-				body: JSON.stringify(MOCK_BLOG.data[0]),
-			}),
-		);
-		await page.route('**/api/v1/blog**', (route) =>
-			route.fulfill({
-				status: 200,
-				contentType: 'application/json',
-				body: JSON.stringify(MOCK_BLOG),
-			}),
-		);
+				body: JSON.stringify(isSinglePost ? MOCK_BLOG.data[0] : MOCK_BLOG),
+			});
+		});
 	});
 
 	test('renders all homepage sections responsively with search and mobile drawer', async ({
@@ -397,7 +394,11 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 		await expect(
 			page.getByRole('heading', { level: 1, name: /Contact Armoniq/i }),
 		).toBeVisible();
-		await expect(page.getByText('support@armoniq.com')).toBeVisible();
+		await expect(
+			page
+				.getByLabel('Armoniq store information')
+				.getByRole('link', { name: 'support@armoniq.com' }),
+		).toBeVisible();
 		await page.goto('/about');
 		await expect(
 			page.getByRole('heading', { level: 1, name: /About Armoniq/i }),

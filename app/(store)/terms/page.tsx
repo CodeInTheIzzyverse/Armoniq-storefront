@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function TermsOfServicePage() {
-	return <LegalPageView slug="terms" />;
+	return (
+		<main id="main-content" tabIndex={-1}>
+			<LegalPageView slug="terms" />
+		</main>
+	);
 }

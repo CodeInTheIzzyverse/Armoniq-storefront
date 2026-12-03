@@ -7,8 +7,12 @@ import { ArrowRight, BookOpen, Calendar, Clock, User, X } from 'lucide-react';
 import { STORE_ROUTES } from '@/constants/routes';
 import { useBlogPosts } from '@/hooks/useBlog';
 import { formatDate } from '@/lib/formatters';
+import {
+	buildResponsiveSrcSet,
+	IMAGE_PRESETS,
+	optimizeCloudinaryUrl,
+} from '@/lib/image-optimization';
 import { estimateReadingMinutes } from '@/services/api/blog.api';
-import { sanitizeExternalUrl } from '@/services/api/settings.api';
 import { CatalogPagination } from '@/components/Catalog/CatalogPagination/CatalogPagination';
 import { Section } from '@/components/Layout';
 import { EmptyState, ErrorState, LoadingState } from '@/components/UI';
@@ -169,8 +173,13 @@ export function BlogListingView() {
 				<>
 					<div className="sf-blog-grid">
 						{posts.map((post) => {
-							const coverUrl = sanitizeExternalUrl(
+							const coverUrl = optimizeCloudinaryUrl(
 								post.coverImage,
+								{ width: IMAGE_PRESETS.blogCard.width },
+							);
+							const coverSrcSet = buildResponsiveSrcSet(
+								post.coverImage,
+								IMAGE_PRESETS.blogCard.widths,
 							);
 							const href = `${STORE_ROUTES.BLOG}/${encodeURIComponent(post.slug)}`;
 							const authorName = post.author
@@ -192,6 +201,8 @@ export function BlogListingView() {
 											// eslint-disable-next-line @next/next/no-img-element
 											<img
 												src={coverUrl}
+												srcSet={coverSrcSet}
+												sizes={IMAGE_PRESETS.blogCard.sizes}
 												alt={post.title}
 												className="sf-blog-card__image"
 												loading="lazy"

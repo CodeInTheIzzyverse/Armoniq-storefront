@@ -50,8 +50,8 @@ export function AboutView() {
 					<Music2 size={13} aria-hidden="true" />
 					<span>Our Store</span>
 				</span>
-				<h1>About {settings.storeName}</h1>
-				<p>
+				<h1 suppressHydrationWarning>About {settings.storeName}</h1>
+				<p suppressHydrationWarning>
 					{settings.slogan
 						? `${settings.slogan}. `
 						: ''}

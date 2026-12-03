@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-	return <LegalPageView slug="privacy" />;
+	return (
+		<main id="main-content" tabIndex={-1}>
+			<LegalPageView slug="privacy" />
+		</main>
+	);
 }

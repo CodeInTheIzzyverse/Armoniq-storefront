@@ -36,6 +36,7 @@ export default defineConfig({
 				'lib/contact-validation.ts',
 				'lib/env.ts',
 				'lib/formatters.ts',
+				'lib/image-optimization.ts',
 				'lib/query-client.ts',
 				'lib/query-keys.ts',
 				'lib/utils.ts',

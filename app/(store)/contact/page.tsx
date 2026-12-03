@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-	return <ContactView />;
+	return (
+		<main id="main-content" tabIndex={-1}>
+			<ContactView />
+		</main>
+	);
 }

@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-	return <AboutView />;
+	return (
+		<main id="main-content" tabIndex={-1}>
+			<AboutView />
+		</main>
+	);
 }

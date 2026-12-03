@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ShippingReturnsPage() {
-	return <LegalPageView slug="shipping" />;
+	return (
+		<main id="main-content" tabIndex={-1}>
+			<LegalPageView slug="shipping" />
+		</main>
+	);
 }

@@ -63,15 +63,23 @@ export function StoreInfoPanel({
 					/>
 				) : null}
 				<div>
-					<h2>{settings.storeName}</h2>
+					<h2 suppressHydrationWarning>{settings.storeName}</h2>
 					{settings.slogan ? (
-						<p className="sf-store-info__slogan">{settings.slogan}</p>
+						<p
+							className="sf-store-info__slogan"
+							suppressHydrationWarning
+						>
+							{settings.slogan}
+						</p>
 					) : null}
 				</div>
 			</div>
 
 			{settings.description ? (
-				<p className="sf-store-info__description">
+				<p
+					className="sf-store-info__description"
+					suppressHydrationWarning
+				>
 					{settings.description}
 				</p>
 			) : null}

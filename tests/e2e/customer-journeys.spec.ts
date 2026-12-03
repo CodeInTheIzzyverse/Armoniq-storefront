@@ -130,30 +130,31 @@ async function mockCommonApi(page: Page) {
 			}),
 		}),
 	);
-	await page.route('**/api/v1/blog/choosing-first-tube-amplifier', (route) =>
-		route.fulfill({
+	await page.route('**/api/v1/blog**', (route) => {
+		const isSinglePost = route
+			.request()
+			.url()
+			.includes('choosing-first-tube-amplifier');
+		return route.fulfill({
 			status: 200,
 			contentType: 'application/json',
-			body: JSON.stringify(BLOG_POST),
-		}),
-	);
-	await page.route('**/api/v1/blog**', (route) =>
-		route.fulfill({
-			status: 200,
-			contentType: 'application/json',
-			body: JSON.stringify({
-				data: [BLOG_POST],
-				meta: {
-					page: 1,
-					limit: 9,
-					total: 1,
-					pages: 1,
-					hasNextPage: false,
-					hasPreviousPage: false,
-				},
-			}),
-		}),
-	);
+			body: JSON.stringify(
+				isSinglePost
+					? BLOG_POST
+					: {
+							data: [BLOG_POST],
+							meta: {
+								page: 1,
+								limit: 9,
+								total: 1,
+								pages: 1,
+								hasNextPage: false,
+								hasPreviousPage: false,
+							},
+						},
+			),
+		});
+	});
 }
 
 test.describe('Critical Customer Journeys (M12)', () => {
@@ -195,7 +196,9 @@ test.describe('Critical Customer Journeys (M12)', () => {
 				name: 'Remove Fender Player Stratocaster from cart',
 			})
 			.click();
-		await expect(page.getByText(/Your cart is empty/i)).toBeVisible();
+		await expect(
+			page.getByText(/Your shopping cart is empty/i),
+		).toBeVisible();
 	});
 
 	test('validates login form and renders checkout payment result states', async ({

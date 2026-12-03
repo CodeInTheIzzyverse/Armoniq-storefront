@@ -12,12 +12,16 @@ import {
 import { STORE_ROUTES } from '@/constants/routes';
 import { useBlogPostBySlug, useRelatedBlogPosts } from '@/hooks/useBlog';
 import { formatDate } from '@/lib/formatters';
+import {
+	buildResponsiveSrcSet,
+	IMAGE_PRESETS,
+	optimizeCloudinaryUrl,
+} from '@/lib/image-optimization';
 import { ApiClientError } from '@/services/api/api-error';
 import {
 	estimateReadingMinutes,
 	parseArticleBlocks,
 } from '@/services/api/blog.api';
-import { sanitizeExternalUrl } from '@/services/api/settings.api';
 import { Section } from '@/components/Layout';
 import { ErrorState, LoadingState, NotFoundState } from '@/components/UI';
 import '../Blog.scss';
@@ -79,7 +83,13 @@ export function BlogPostView({ slug }: BlogPostViewProps) {
 		);
 	}
 
-	const coverUrl = sanitizeExternalUrl(post.coverImage);
+	const coverUrl = optimizeCloudinaryUrl(post.coverImage, {
+		width: IMAGE_PRESETS.blogCover.width,
+	});
+	const coverSrcSet = buildResponsiveSrcSet(
+		post.coverImage,
+		IMAGE_PRESETS.blogCover.widths,
+	);
 	const dateIso = post.publishedAt ?? post.createdAt;
 	const readingMinutes = estimateReadingMinutes(post.content);
 	const authorName = post.author
@@ -147,6 +157,8 @@ export function BlogPostView({ slug }: BlogPostViewProps) {
 					// eslint-disable-next-line @next/next/no-img-element
 					<img
 						src={coverUrl}
+						srcSet={coverSrcSet}
+						sizes={IMAGE_PRESETS.blogCover.sizes}
 						alt={post.title}
 						className="sf-article__cover"
 						fetchPriority="high"
