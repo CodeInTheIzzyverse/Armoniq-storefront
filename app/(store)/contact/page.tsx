@@ -1,11 +1,12 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import type { Metadata } from 'next';
+import { ContactView } from '@/components/Info';
 
-export default function Page() {
-	return (
-		<RoutePlaceholder
-			eyebrow="Support"
-			title="Contact Us"
-			description="Store contact information and support (scheduled for Milestone 11)."
-		/>
-	);
+export const metadata: Metadata = {
+	title: 'Contact Us',
+	description:
+		'Contact Armoniq customer support for instrument guidance, order inquiries, and studio gear assistance.',
+};
+
+export default function ContactPage() {
+	return <ContactView />;
 }

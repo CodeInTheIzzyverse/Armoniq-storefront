@@ -19,6 +19,7 @@ export default defineConfig({
 			provider: 'v8',
 			reporter: ['text', 'json', 'html', 'lcov'],
 			include: [
+				'constants/legal.ts',
 				'constants/navigation.ts',
 				'hooks/useAccount.ts',
 				'hooks/useAuth.ts',
@@ -32,6 +33,7 @@ export default defineConfig({
 				'lib/auth-validation.ts',
 				'lib/catalog-query.ts',
 				'lib/checkout-validation.ts',
+				'lib/contact-validation.ts',
 				'lib/env.ts',
 				'lib/formatters.ts',
 				'lib/query-client.ts',
@@ -56,6 +58,7 @@ export default defineConfig({
 				'components/Catalog/**/*.tsx',
 				'components/Checkout/**/*.tsx',
 				'components/Home/**/*.tsx',
+				'components/Info/**/*.tsx',
 				'components/Layout/**/*.tsx',
 				'components/Products/**/*.tsx',
 				'components/UI/**/*.tsx',

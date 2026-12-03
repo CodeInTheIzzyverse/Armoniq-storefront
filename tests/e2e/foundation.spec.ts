@@ -392,6 +392,29 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 			}),
 		).toBeVisible();
 
+		// Contact, About & Legal Pages (M11)
+		await page.goto('/contact');
+		await expect(
+			page.getByRole('heading', { level: 1, name: /Contact Armoniq/i }),
+		).toBeVisible();
+		await expect(page.getByText('support@armoniq.com')).toBeVisible();
+		await page.goto('/about');
+		await expect(
+			page.getByRole('heading', { level: 1, name: /About Armoniq/i }),
+		).toBeVisible();
+		await page.goto('/privacy');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Privacy Policy' }),
+		).toBeVisible();
+		await page.goto('/terms');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Terms of Service' }),
+		).toBeVisible();
+		await page.goto('/shipping');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Shipping & Returns' }),
+		).toBeVisible();
+
 		// Tablet & Mobile viewport responsiveness without overflow
 		for (const viewport of [
 			{ width: 768, height: 1024 },

@@ -23,6 +23,7 @@ export const FOOTER_SHOP_LINKS: readonly NavLinkItem[] = [
 ];
 
 export const FOOTER_COMPANY_LINKS: readonly NavLinkItem[] = [
+	{ id: 'about', label: 'About Us', href: STORE_ROUTES.ABOUT },
 	{ id: 'blog', label: 'Armoniq Blog', href: STORE_ROUTES.BLOG },
 	{ id: 'contact', label: 'Contact & Support', href: STORE_ROUTES.CONTACT },
 	{ id: 'account', label: 'My Account', href: STORE_ROUTES.ACCOUNT },
@@ -33,17 +34,17 @@ export const FOOTER_LEGAL_LINKS: readonly NavLinkItem[] = [
 	{
 		id: 'privacy',
 		label: 'Privacy Policy',
-		href: `${STORE_ROUTES.CONTACT}#privacy`,
+		href: STORE_ROUTES.PRIVACY,
 	},
 	{
 		id: 'terms',
 		label: 'Terms of Service',
-		href: `${STORE_ROUTES.CONTACT}#terms`,
+		href: STORE_ROUTES.TERMS,
 	},
 	{
 		id: 'shipping',
 		label: 'Shipping & Returns',
-		href: `${STORE_ROUTES.CONTACT}#shipping`,
+		href: STORE_ROUTES.SHIPPING,
 	},
 ];
 
