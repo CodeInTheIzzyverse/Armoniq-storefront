@@ -1,0 +1,81 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+@layer components {
+	.sf-brand-logo {
+		display: inline-flex;
+		align-items: center;
+		gap: $space-3;
+		text-decoration: none;
+		color: var(--text-primary);
+		border-radius: $radius-md;
+		flex-shrink: 0;
+		transition: opacity $duration-fast $ease-standard;
+
+		&:hover {
+			opacity: 0.92;
+		}
+	}
+
+	.sf-brand-logo__image {
+		display: block;
+		max-block-size: 2.25rem;
+		max-inline-size: 9.5rem;
+		inline-size: auto;
+		block-size: auto;
+		object-fit: contain;
+	}
+
+	.sf-brand-logo--footer .sf-brand-logo__image {
+		max-block-size: 2.5rem;
+		max-inline-size: 11rem;
+	}
+
+	.sf-brand-logo--compact .sf-brand-logo__image {
+		max-block-size: 2rem;
+		max-inline-size: 2.25rem;
+	}
+
+	.sf-brand-logo__fallback {
+		display: inline-flex;
+		align-items: center;
+		gap: $space-3;
+	}
+
+	.sf-brand-logo__mark {
+		inline-size: 2.35rem;
+		block-size: 2.35rem;
+		border-radius: $radius-md;
+		background-color: var(--brand-indigo-600);
+		background-image: var(--gradient-brand);
+		color: #ffffff;
+		box-shadow: var(--shadow-glow);
+		@include flex-center;
+		flex-shrink: 0;
+	}
+
+	.sf-brand-logo--compact .sf-brand-logo__mark {
+		inline-size: 2.1rem;
+		block-size: 2.1rem;
+	}
+
+	.sf-brand-logo__text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.1;
+	}
+
+	.sf-brand-logo__name {
+		font-size: 1.15rem;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		color: var(--text-primary);
+	}
+
+	.sf-brand-logo__slogan {
+		margin-block-start: 0.2rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--text-muted);
+	}
+}

@@ -1,12 +1,14 @@
 import { Section } from '@/components/Layout';
+import { LoadingState } from '@/components/UI';
 
 export default function Loading() {
 	return (
 		<main id="main-content" tabIndex={-1}>
 			<Section variant="compact">
-				<p role="status" aria-live="polite">
-					Loading Armoniq Storefront...
-				</p>
+				<LoadingState
+					variant="page"
+					label="Loading Armoniq Storefront"
+				/>
 			</Section>
 		</main>
 	);

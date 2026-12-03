@@ -1,0 +1,15 @@
+@use 'vars' as *;
+
+@layer components {
+	.sf-shell {
+		display: flex;
+		flex-direction: column;
+		min-block-size: 100dvh;
+	}
+
+	.sf-shell__body {
+		flex: 1 0 auto;
+		display: flex;
+		flex-direction: column;
+	}
+}

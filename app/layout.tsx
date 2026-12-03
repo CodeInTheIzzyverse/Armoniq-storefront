@@ -2,6 +2,7 @@ import '@/styles/global.scss';
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { BRAND } from '@/constants/brand';
+import { StorefrontShell } from '@/components/Layout';
 import { StorefrontProviders } from '@/components/Providers/StorefrontProviders';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -47,7 +48,9 @@ export default function RootLayout({
 				<a href="#main-content" className="skip-link">
 					Skip to main content
 				</a>
-				<StorefrontProviders>{children}</StorefrontProviders>
+				<StorefrontProviders>
+					<StorefrontShell>{children}</StorefrontShell>
+				</StorefrontProviders>
 			</body>
 		</html>
 	);
