@@ -159,6 +159,11 @@ export function MobileMenu() {
 			className="sf-mobile-menu"
 			aria-label="Mobile menu"
 			onClick={handleBackdropClick}
+			onKeyDown={(event) => {
+				if (event.key === 'Escape') {
+					closeMenu();
+				}
+			}}
 		>
 			<div ref={sheetRef} className="sf-mobile-menu__sheet">
 				<div className="sf-mobile-menu__header">
