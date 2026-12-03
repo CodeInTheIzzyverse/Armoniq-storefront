@@ -21,10 +21,26 @@ import { ApiClientError } from '@/services/api/api-error';
 import {
 	estimateReadingMinutes,
 	parseArticleBlocks,
+	parseInlineMarkdown,
 } from '@/services/api/blog.api';
 import { Section } from '@/components/Layout';
 import { ErrorState, LoadingState, NotFoundState } from '@/components/UI';
 import '../Blog.scss';
+
+function renderInlineMarkdown(text: string) {
+	return parseInlineMarkdown(text).map((token, idx) => {
+		if (token.type === 'strong') {
+			return <strong key={idx}>{token.value}</strong>;
+		}
+		if (token.type === 'em') {
+			return <em key={idx}>{token.value}</em>;
+		}
+		if (token.type === 'code') {
+			return <code key={idx}>{token.value}</code>;
+		}
+		return <span key={idx}>{token.value}</span>;
+	});
+}
 
 export interface BlogPostViewProps {
 	slug: string;
@@ -170,21 +186,37 @@ export function BlogPostView({ slug }: BlogPostViewProps) {
 					{blocks.map((block, index) => {
 						if (block.type === 'heading') {
 							return block.level === 2 ? (
-								<h2 key={index}>{block.text}</h2>
+								<h2 key={index}>
+									{renderInlineMarkdown(block.text)}
+								</h2>
 							) : (
-								<h3 key={index}>{block.text}</h3>
+								<h3 key={index}>
+									{renderInlineMarkdown(block.text)}
+								</h3>
 							);
 						}
 						if (block.type === 'list') {
+							const ListTag = block.ordered ? 'ol' : 'ul';
 							return (
-								<ul key={index}>
+								<ListTag key={index}>
 									{block.items.map((item, itemIdx) => (
-										<li key={itemIdx}>{item}</li>
+										<li key={itemIdx}>
+											{renderInlineMarkdown(item)}
+										</li>
 									))}
-								</ul>
+								</ListTag>
 							);
 						}
-						return <p key={index}>{block.text}</p>;
+						if (block.type === 'blockquote') {
+							return (
+								<blockquote key={index}>
+									{renderInlineMarkdown(block.text)}
+								</blockquote>
+							);
+						}
+						return (
+							<p key={index}>{renderInlineMarkdown(block.text)}</p>
+						);
 					})}
 				</div>
 

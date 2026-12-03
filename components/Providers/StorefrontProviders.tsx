@@ -3,9 +3,11 @@
 import { type ReactNode, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
+import { useStoreSettings } from '@/hooks/useStoreSettings';
 import { authApi } from '@/services/api/auth.api';
 import { cartApi, mapServerCartItems } from '@/services/api/cart.api';
 import { registerApiClientAuthCallbacks } from '@/services/api/client';
+import { sanitizeExternalUrl } from '@/services/api/settings.api';
 import { useAuthStore } from '@/store/auth.store';
 import { useCartStore } from '@/store/cart.store';
 import { useUiStore } from '@/store/ui.store';
@@ -16,6 +18,7 @@ const REFRESH_LEAD_MS = 60_000;
 
 function StorefrontRuntimeEffects() {
 	const queryClient = useQueryClient();
+	const { data: storeSettings } = useStoreSettings();
 	const theme = useUiStore((state) => state.theme);
 	const toasts = useUiStore((state) => state.toasts);
 	const dismissToast = useUiStore((state) => state.dismissToast);
@@ -77,6 +80,20 @@ function StorefrontRuntimeEffects() {
 			root.dataset.theme = theme;
 		}
 	}, [theme]);
+
+	useEffect(() => {
+		const safeFavicon = sanitizeExternalUrl(storeSettings?.favicon);
+		if (!safeFavicon) {
+			return;
+		}
+		let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+		if (!link) {
+			link = document.createElement('link');
+			link.rel = 'icon';
+			document.head.appendChild(link);
+		}
+		link.href = safeFavicon;
+	}, [storeSettings?.favicon]);
 
 	useEffect(() => {
 		registerApiClientAuthCallbacks({
