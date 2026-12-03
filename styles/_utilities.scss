@@ -1,0 +1,73 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+// =============================================================================
+// Armoniq Storefront — Utility Classes
+// =============================================================================
+@layer utilities {
+	.sr-only {
+		@include sr-only;
+	}
+
+	.font-mono {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.text-gradient {
+		background: var(--gradient-brand);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.skip-link {
+		position: fixed;
+		inset-block-start: -120px;
+		inset-inline-start: $space-4;
+		z-index: $z-toast;
+		padding: $space-3 $space-5;
+		border-radius: $radius-md;
+		background: var(--gradient-brand);
+		color: #ffffff;
+		font-weight: 600;
+		transition: inset-block-start $duration-fast $ease-standard;
+
+		&:focus-visible {
+			inset-block-start: $space-4;
+		}
+	}
+
+	.aspect-square {
+		aspect-ratio: 1 / 1;
+	}
+
+	.aspect-card {
+		aspect-ratio: 4 / 3;
+	}
+
+	.aspect-video {
+		aspect-ratio: 16 / 9;
+	}
+
+	.animate-fade-up {
+		animation: armoniqFadeUp $duration-slow $ease-standard both;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.animate-fade-up {
+			animation: none;
+		}
+	}
+}
+
+@keyframes armoniqFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

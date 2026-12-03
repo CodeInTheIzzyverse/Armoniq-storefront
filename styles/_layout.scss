@@ -1,0 +1,195 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+// =============================================================================
+// Armoniq Storefront — Mobile-First Responsive Layout System
+// =============================================================================
+@layer layout {
+	.sf-container {
+		inline-size: 100%;
+		max-inline-size: $container-default;
+		margin-inline: auto;
+		padding-inline: $space-4;
+
+		@include respond-to('md') {
+			padding-inline: $space-6;
+		}
+
+		@include respond-to('xl') {
+			padding-inline: $space-8;
+		}
+	}
+
+	.sf-container--narrow {
+		max-inline-size: $container-narrow;
+	}
+
+	.sf-container--md {
+		max-inline-size: $container-md;
+	}
+
+	.sf-container--wide {
+		max-inline-size: $container-wide;
+	}
+
+	.sf-container--fluid {
+		max-inline-size: none;
+	}
+
+	.sf-section {
+		padding-block: $space-10;
+
+		@include respond-to('md') {
+			padding-block: $space-12;
+		}
+
+		@include respond-to('lg') {
+			padding-block: $space-16;
+		}
+	}
+
+	.sf-section--compact {
+		padding-block: $space-6;
+
+		@include respond-to('md') {
+			padding-block: $space-8;
+		}
+	}
+
+	.sf-section--hero {
+		padding-block: $space-12 $space-16;
+
+		@include respond-to('lg') {
+			padding-block: $space-16 $space-20;
+		}
+	}
+
+	.sf-section--tinted {
+		background-color: var(--surface-muted);
+		border-block: 1px solid var(--border-subtle);
+	}
+
+	.sf-grid {
+		display: grid;
+		gap: var(--grid-gap, #{$space-5});
+		grid-template-columns: repeat(
+			auto-fit,
+			minmax(min(100%, var(--grid-min, 16rem)), 1fr)
+		);
+
+		> * {
+			min-inline-size: 0;
+		}
+	}
+
+	.sf-grid--cols-2 {
+		grid-template-columns: 1fr;
+
+		@include respond-to('md') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.sf-grid--cols-3 {
+		grid-template-columns: 1fr;
+
+		@include respond-to('sm') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@include respond-to('lg') {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.sf-grid--cols-4 {
+		grid-template-columns: 1fr;
+
+		@include respond-to('sm') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@include respond-to('lg') {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		@include respond-to('xl') {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.sf-grid--subgrid-rows > * {
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		grid-template-rows: subgrid;
+	}
+
+	.sf-stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--stack-gap, #{$space-4});
+
+		> * {
+			min-inline-size: 0;
+		}
+	}
+
+	.sf-stack--horizontal {
+		flex-direction: row;
+		flex-wrap: wrap;
+		flex-wrap: balance;
+		align-items: safe center;
+	}
+
+	.sf-stack--gap-sm {
+		--stack-gap: #{$space-2};
+	}
+
+	.sf-stack--gap-md {
+		--stack-gap: #{$space-4};
+	}
+
+	.sf-stack--gap-lg {
+		--stack-gap: #{$space-6};
+	}
+
+	.sf-stack--gap-xl {
+		--stack-gap: #{$space-8};
+	}
+
+	.sf-stack--align-start {
+		align-items: flex-start;
+	}
+
+	.sf-stack--align-center {
+		align-items: safe center;
+	}
+
+	.sf-stack--align-end {
+		align-items: flex-end;
+	}
+
+	.sf-stack--justify-between {
+		justify-content: space-between;
+	}
+
+	.sf-stack--justify-center {
+		justify-content: safe center;
+	}
+
+	.sf-split {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $space-6;
+		align-items: start;
+
+		@include respond-to('lg') {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: $space-10;
+		}
+	}
+
+	.sf-container-box {
+		container-type: inline-size;
+	}
+}

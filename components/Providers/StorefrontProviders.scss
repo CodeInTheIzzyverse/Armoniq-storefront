@@ -1,0 +1,70 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+@layer components {
+	.sf-toast-region {
+		position: fixed;
+		inset-block-end: $space-4;
+		inset-inline-end: $space-4;
+		z-index: $z-toast;
+		display: flex;
+		flex-direction: column;
+		gap: $space-2;
+		max-inline-size: min(24rem, calc(100% - #{$space-8}));
+		pointer-events: none;
+	}
+
+	.sf-toast {
+		pointer-events: auto;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: $space-3;
+		padding: $space-3 $space-4;
+		border-radius: $radius-md;
+		background-color: var(--surface-elevated);
+		border: 1px solid var(--border-strong);
+		box-shadow: var(--shadow-md);
+		color: var(--text-primary);
+	}
+
+	.sf-toast--success {
+		border-inline-start: 4px solid var(--status-success);
+	}
+
+	.sf-toast--info {
+		border-inline-start: 4px solid var(--status-info);
+	}
+
+	.sf-toast--warning {
+		border-inline-start: 4px solid var(--status-warning);
+	}
+
+	.sf-toast--error {
+		border-inline-start: 4px solid var(--status-danger);
+	}
+
+	.sf-toast__title {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--text-primary);
+	}
+
+	.sf-toast__description {
+		margin-block-start: $space-1;
+		font-size: 0.82rem;
+		color: var(--text-secondary);
+	}
+
+	.sf-toast__close {
+		flex-shrink: 0;
+		padding: $space-1;
+		border-radius: $radius-xs;
+		color: var(--text-muted);
+		@include focus-ring(2px);
+
+		&:hover {
+			color: var(--text-primary);
+		}
+	}
+}
