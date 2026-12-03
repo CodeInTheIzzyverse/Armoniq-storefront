@@ -3,17 +3,25 @@
 import { type ReactNode, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
+import { authApi } from '@/services/api/auth.api';
 import { registerApiClientAuthCallbacks } from '@/services/api/client';
 import { useAuthStore } from '@/store/auth.store';
 import { useUiStore } from '@/store/ui.store';
 import { QueryProvider } from './QueryProvider';
 import './StorefrontProviders.scss';
 
+const REFRESH_LEAD_MS = 60_000;
+
 function StorefrontRuntimeEffects() {
 	const queryClient = useQueryClient();
 	const theme = useUiStore((state) => state.theme);
 	const toasts = useUiStore((state) => state.toasts);
 	const dismissToast = useUiStore((state) => state.dismissToast);
+	const addToast = useUiStore((state) => state.addToast);
+
+	const authStatus = useAuthStore((state) => state.status);
+	const sessionExpiresAt = useAuthStore((state) => state.sessionExpiresAt);
+	const setSession = useAuthStore((state) => state.setSession);
 	const markSessionExpired = useAuthStore(
 		(state) => state.markSessionExpired,
 	);
@@ -30,11 +38,66 @@ function StorefrontRuntimeEffects() {
 	useEffect(() => {
 		registerApiClientAuthCallbacks({
 			onUnauthorized: () => {
+				const wasAuthenticated =
+					useAuthStore.getState().status === 'authenticated';
 				markSessionExpired();
 				queryClient.clear();
+				if (wasAuthenticated) {
+					addToast({
+						title: 'Session expired',
+						description: 'Please sign in again to continue.',
+						variant: 'warning',
+					});
+				}
 			},
 		});
-	}, [markSessionExpired, queryClient]);
+	}, [addToast, markSessionExpired, queryClient]);
+
+	// Proactive silent access-token refresh before expiry
+	useEffect(() => {
+		if (authStatus !== 'authenticated' || !sessionExpiresAt) {
+			return;
+		}
+
+		const delay = Math.max(
+			5_000,
+			sessionExpiresAt - Date.now() - REFRESH_LEAD_MS,
+		);
+
+		const timer = globalThis.setTimeout(async () => {
+			try {
+				const refreshed = await authApi.refresh();
+				setSession(
+					{
+						id: refreshed.id,
+						firstName: refreshed.firstName,
+						lastName: refreshed.lastName,
+						email: refreshed.email,
+						role: refreshed.role,
+						isEmailVerified: true,
+					},
+					refreshed.accessTokenExpiresIn,
+				);
+			} catch {
+				markSessionExpired();
+				queryClient.clear();
+				addToast({
+					title: 'Session expired',
+					description: 'Please sign in again to continue.',
+					variant: 'warning',
+				});
+			}
+		}, delay);
+
+		return () => globalThis.clearTimeout(timer);
+	}, [
+		addToast,
+		authStatus,
+		markSessionExpired,
+		queryClient,
+		sessionExpiresAt,
+		setSession,
+	]);
 
 	if (toasts.length === 0) {
 		return null;

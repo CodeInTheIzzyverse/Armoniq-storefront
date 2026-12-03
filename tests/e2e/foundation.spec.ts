@@ -312,6 +312,26 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 		).toBeVisible();
 		await expect(page.getByText('Amazing Stratocaster')).toBeVisible();
 
+		// Authentication Pages (M7)
+		await page.goto('/login');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Welcome back' }),
+		).toBeVisible();
+		await page.goto('/register');
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Create your account',
+			}),
+		).toBeVisible();
+		await page.goto('/forgot-password');
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Forgot your password?',
+			}),
+		).toBeVisible();
+
 		// Tablet & Mobile viewport responsiveness without overflow
 		for (const viewport of [
 			{ width: 768, height: 1024 },

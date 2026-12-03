@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { ForgotPasswordForm } from '@/components/Auth';
 
-export default function Page() {
+export default function ForgotPasswordPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="Forgot Password"
-			description="Password recovery request page (scheduled for Milestone 7)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<ForgotPasswordForm />
+		</main>
 	);
 }

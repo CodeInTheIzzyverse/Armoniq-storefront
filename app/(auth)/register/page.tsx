@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { RegisterForm } from '@/components/Auth';
 
-export default function Page() {
+export default function RegisterPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="Create Account"
-			description="Customer registration page (scheduled for Milestone 7)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<RegisterForm />
+		</main>
 	);
 }

@@ -1,11 +1,23 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { Suspense } from 'react';
+import { VerifyEmailView } from '@/components/Auth';
+import { Section } from '@/components/Layout';
+import { LoadingState } from '@/components/UI';
 
-export default function Page() {
+export default function VerifyEmailPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="Verify Email"
-			description="Email verification flow (scheduled for Milestone 7)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<Suspense
+				fallback={
+					<Section containerSize="narrow" variant="compact">
+						<LoadingState
+							variant="inline"
+							label="Preparing verification..."
+						/>
+					</Section>
+				}
+			>
+				<VerifyEmailView />
+			</Suspense>
+		</main>
 	);
 }
