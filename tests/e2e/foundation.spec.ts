@@ -349,6 +349,16 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 			}),
 		).toBeVisible();
 
+		// Checkout & Payment Result (M8)
+		await page.goto('/checkout');
+		await expect(
+			page.getByText('Sign in to complete checkout'),
+		).toBeVisible();
+		await page.goto('/checkout/result?status=success');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Order Confirmed' }),
+		).toBeVisible();
+
 		// Tablet & Mobile viewport responsiveness without overflow
 		for (const viewport of [
 			{ width: 768, height: 1024 },

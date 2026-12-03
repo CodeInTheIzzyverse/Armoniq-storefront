@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { CheckoutView } from '@/components/Checkout';
 
-export default function Page() {
+export default function CheckoutPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Checkout"
-			title="Checkout"
-			description="Address selection and payment flow (scheduled for Milestone 8)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<CheckoutView />
+		</main>
 	);
 }
