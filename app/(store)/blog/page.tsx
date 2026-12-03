@@ -1,11 +1,23 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { Suspense } from 'react';
+import { BlogListingView } from '@/components/Blog';
+import { Section } from '@/components/Layout';
+import { LoadingState } from '@/components/UI';
 
-export default function Page() {
+export default function BlogPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Editorial"
-			title="Blog"
-			description="Armoniq articles, guides, and gear news (scheduled for Milestone 10)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<Suspense
+				fallback={
+					<Section containerSize="wide" variant="compact">
+						<LoadingState
+							variant="page"
+							label="Loading blog articles"
+						/>
+					</Section>
+				}
+			>
+				<BlogListingView />
+			</Suspense>
+		</main>
 	);
 }

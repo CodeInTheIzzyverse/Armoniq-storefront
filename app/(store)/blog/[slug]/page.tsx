@@ -1,11 +1,15 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { BlogPostView } from '@/components/Blog';
 
-export default function Page() {
+export default async function BlogPostPage({
+	params,
+}: {
+	params: Promise<{ slug: string }>;
+}) {
+	const { slug } = await params;
+
 	return (
-		<RoutePlaceholder
-			eyebrow="Editorial"
-			title="Article"
-			description="Armoniq editorial article (scheduled for Milestone 10)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<BlogPostView slug={slug} />
+		</main>
 	);
 }

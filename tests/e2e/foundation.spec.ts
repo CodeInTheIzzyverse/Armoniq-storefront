@@ -217,6 +217,13 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 				body: JSON.stringify(MOCK_BANNERS),
 			}),
 		);
+		await page.route('**/api/v1/blog/choosing-first-tube-amplifier', (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify(MOCK_BLOG.data[0]),
+			}),
+		);
 		await page.route('**/api/v1/blog**', (route) =>
 			route.fulfill({
 				status: 200,
@@ -367,6 +374,22 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 		await page.goto('/account');
 		await expect(
 			page.getByText('Sign in to access your account'),
+		).toBeVisible();
+
+		// Blog Listing & Article Detail (M10)
+		await page.goto('/blog');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Armoniq Blog' }),
+		).toBeVisible();
+		await expect(
+			page.getByText('Choosing Your First Tube Amplifier'),
+		).toBeVisible();
+		await page.goto('/blog/choosing-first-tube-amplifier');
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Choosing Your First Tube Amplifier',
+			}),
 		).toBeVisible();
 
 		// Tablet & Mobile viewport responsiveness without overflow
