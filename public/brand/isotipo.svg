@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Armoniq Isotipo">
+  <defs>
+    <linearGradient id="armoniq-iso-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="52%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <radialGradient id="armoniq-iso-glow" cx="25%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#armoniq-iso-grad)" />
+  <rect width="512" height="512" rx="128" fill="url(#armoniq-iso-glow)" />
+  <rect x="16" y="16" width="480" height="480" rx="114" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="6" />
+  <g transform="translate(0, 0)">
+    <circle cx="192" cy="352" r="56" fill="none" stroke="#ffffff" stroke-width="34" />
+    <path d="M248 352V144l136 56" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
