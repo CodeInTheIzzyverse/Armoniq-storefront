@@ -4,10 +4,10 @@
 
 > Customer-facing ecommerce website for Armoniq, a fictional music store offering instruments, studio equipment, accessories, and other music-related products.
 
-**Status:** In Development  
+**Status:** Production Ready  
 **Platform:** Web Application  
 **Language:** TypeScript  
-**Repository:** [GitHub](https://github.com/Isa-Bedoya-UdeA/Armoniq-storefront)
+**Repository:** [GitHub](https://github.com/CodeInTheIzzyverse/Armoniq-storefront)
 
 ## Overview
 
@@ -212,7 +212,9 @@ pnpm start
 | [`SPEC.md`](SPEC.md) | Product and technical specification |
 | [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | Functional and non-functional requirements |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Frontend architecture and design decisions |
-| [`docs/TESTING.md`](docs/TESTING.md) | Testing strategy |
+| [`docs/TESTING.md`](docs/TESTING.md) | Testing strategy & quality gate standards |
+| [`docs/PERFORMANCE_ACCESSIBILITY.md`](docs/PERFORMANCE_ACCESSIBILITY.md) | Core Web Vitals, image optimization & WCAG 2.1 AA audit |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Local development, environment variables, CI/CD & Vercel deployment |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution and development workflow |
 | [`LICENSE`](LICENSE) | MIT license |
 
@@ -250,17 +252,7 @@ Backend documentation is maintained in the API repository.
 
 ![Orders mobile](docs/assets/screenshots/orders-mobile.png)
 
-> Screenshots are placeholders and should be replaced with real captures as development progresses.
-
 ## Demo
-
-Store the Storefront demo video under:
-
-```text
-docs/assets/demo/
-```
-
-Example:
 
 ![Storefront demo](docs/assets/demo/storefront-demo.mp4)
 

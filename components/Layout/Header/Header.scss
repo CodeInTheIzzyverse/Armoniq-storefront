@@ -21,8 +21,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: $space-3;
+		gap: $space-1;
 		padding-block: $space-2;
+
+		@include respond-to('sm') {
+			gap: $space-3;
+		}
 
 		@include respond-to('lg') {
 			gap: $space-5;
@@ -32,12 +36,16 @@
 	.sf-header__brand-group {
 		display: flex;
 		align-items: center;
-		gap: $space-2;
+		gap: $space-1;
 		flex-shrink: 0;
+
+		@include respond-to('sm') {
+			gap: $space-2;
+		}
 	}
 
 	.sf-header__menu-btn {
-		@include interactive-target(44px);
+		@include interactive-target(36px);
 		@include flex-center;
 		border-radius: $radius-md;
 		border: 1px solid var(--border-subtle);
@@ -50,6 +58,10 @@
 		&:hover {
 			background-color: var(--surface-muted);
 			border-color: var(--border-strong);
+		}
+
+		@include respond-to('sm') {
+			@include interactive-target(44px);
 		}
 
 		@include respond-to('lg') {
@@ -127,7 +139,7 @@
 	.sf-header__actions {
 		display: flex;
 		align-items: center;
-		gap: $space-1;
+		gap: 2px;
 		flex-shrink: 0;
 
 		@include respond-to('sm') {
@@ -137,7 +149,7 @@
 
 	.sf-header__icon-btn {
 		position: relative;
-		@include interactive-target(44px);
+		@include interactive-target(34px);
 		@include flex-center;
 		border-radius: $radius-md;
 		border: 1px solid transparent;
@@ -153,6 +165,10 @@
 			color: var(--text-primary);
 			background-color: var(--surface-muted);
 			border-color: var(--border-subtle);
+		}
+
+		@include respond-to('sm') {
+			@include interactive-target(44px);
 		}
 	}
 
@@ -191,8 +207,9 @@
 		align-items: center;
 		justify-content: center;
 		gap: $space-2;
-		min-block-size: 44px;
-		padding-inline: $space-3;
+		min-inline-size: 36px;
+		min-block-size: 36px;
+		padding-inline: 0;
 		border-radius: $radius-pill;
 		background: var(--gradient-brand);
 		color: #ffffff;
@@ -217,6 +234,7 @@
 		}
 
 		@include respond-to('sm') {
+			min-block-size: 44px;
 			padding-inline: $space-4;
 		}
 	}
@@ -226,10 +244,14 @@
 		color: var(--text-primary);
 		border: 1px solid var(--border-strong);
 		box-shadow: var(--shadow-sm);
-		padding-inline: $space-2 $space-3;
+		padding-inline: 2px;
 
 		&:hover {
 			border-color: var(--color-accent);
+		}
+
+		@include respond-to('sm') {
+			padding-inline: $space-2 $space-3;
 		}
 	}
 

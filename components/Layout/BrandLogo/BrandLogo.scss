@@ -19,11 +19,16 @@
 
 	.sf-brand-logo__image {
 		display: block;
-		max-block-size: 2.25rem;
-		max-inline-size: 9.5rem;
+		max-block-size: 1.65rem;
+		max-inline-size: 6.75rem;
 		inline-size: auto;
 		block-size: auto;
 		object-fit: contain;
+
+		@include respond-to('sm') {
+			max-block-size: 2.25rem;
+			max-inline-size: 9.5rem;
+		}
 	}
 
 	.sf-brand-logo--footer .sf-brand-logo__image {
