@@ -1,0 +1,113 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+@layer components {
+	.sf-cat-dir-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $space-5;
+
+		@include respond-to('md') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@include respond-to('lg') {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.sf-cat-dir-card {
+		display: flex;
+		flex-direction: column;
+		@include card-surface($radius-xl);
+		overflow: clip;
+	}
+
+	.sf-cat-dir-card__media {
+		display: block;
+		aspect-ratio: 16 / 9;
+		background-color: var(--surface-muted);
+		overflow: clip;
+	}
+
+	.sf-cat-dir-card__image {
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+
+	.sf-cat-dir-card__fallback {
+		inline-size: 100%;
+		block-size: 100%;
+		background-image: var(--gradient-brand-soft);
+		color: var(--color-accent);
+		@include flex-center;
+	}
+
+	.sf-cat-dir-card__body {
+		display: flex;
+		flex: 1 0 auto;
+		flex-direction: column;
+		gap: $space-3;
+		padding: $space-5;
+	}
+
+	.sf-cat-dir-card__title {
+		margin: 0;
+		font-size: 1.2rem;
+		font-weight: 800;
+
+		a {
+			color: var(--text-primary);
+			text-decoration: none;
+
+			&:hover {
+				color: var(--color-accent);
+			}
+		}
+	}
+
+	.sf-cat-dir-card__description {
+		margin: 0;
+		font-size: 0.88rem;
+		color: var(--text-secondary);
+	}
+
+	.sf-cat-dir-card__subs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: $space-2;
+	}
+
+	.sf-cat-dir-card__sub-chip {
+		padding: 0.22rem 0.65rem;
+		border-radius: $radius-pill;
+		background-color: var(--surface-muted);
+		border: 1px solid var(--border-subtle);
+		font-size: 0.76rem;
+		font-weight: 600;
+		color: var(--text-secondary);
+		text-decoration: none;
+
+		&:hover {
+			border-color: var(--color-accent);
+			color: var(--text-primary);
+		}
+	}
+
+	.sf-cat-dir-card__cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-block-start: auto;
+		padding-block-start: $space-2;
+		font-size: 0.88rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}

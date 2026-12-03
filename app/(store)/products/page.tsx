@@ -1,11 +1,20 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { Suspense } from 'react';
+import { ProductCatalogView } from '@/components/Catalog';
+import { Section } from '@/components/Layout';
+import { LoadingState } from '@/components/UI';
 
-export default function Page() {
+export default function ProductsPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Catalog"
-			title="Products"
-			description="Musical instruments and studio gear catalog (scheduled for Milestone 4)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<Suspense
+				fallback={
+					<Section containerSize="wide" variant="compact">
+						<LoadingState variant="page" label="Loading catalog" />
+					</Section>
+				}
+			>
+				<ProductCatalogView />
+			</Suspense>
+		</main>
 	);
 }

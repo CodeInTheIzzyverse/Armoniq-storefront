@@ -32,14 +32,14 @@ const MOCK_SLIDES = [
 
 const MOCK_CATEGORIES = [
 	{
-		id: 'cat-1',
+		id: '60d0fe4f5311236168a109ca',
 		name: 'Guitars',
 		slug: 'guitars',
 		description: 'Electric and acoustic guitars.',
 		isActive: true,
 	},
 	{
-		id: 'cat-2',
+		id: '60d0fe4f5311236168a109cb',
 		name: 'Synthesizers',
 		slug: 'synthesizers',
 		description: 'Analog and digital synthesizers.',
@@ -56,13 +56,25 @@ const MOCK_FEATURED_PRODUCTS = [
 		price: 849.99,
 		stock: 8,
 		images: [],
-		categoryId: 'cat-1',
+		categoryId: '60d0fe4f5311236168a109ca',
 		rating: 4.8,
 		reviewCount: 24,
 		isFeatured: true,
 		isActive: true,
 	},
 ];
+
+const MOCK_PAGINATED_PRODUCTS = {
+	data: MOCK_FEATURED_PRODUCTS,
+	meta: {
+		page: 1,
+		limit: 12,
+		total: 24,
+		pages: 2,
+		hasNextPage: true,
+		hasPreviousPage: false,
+	},
+};
 
 const MOCK_BANNERS = [
 	{
@@ -103,7 +115,7 @@ const MOCK_BLOG = {
 	},
 };
 
-test.describe('Storefront M1–M3 Layout, Branding & Home Page', () => {
+test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.route('**/api/v1/store-settings', (route) =>
 			route.fulfill({
@@ -119,6 +131,13 @@ test.describe('Storefront M1–M3 Layout, Branding & Home Page', () => {
 				body: JSON.stringify(MOCK_SLIDES),
 			}),
 		);
+		await page.route('**/api/v1/categories/subcategories/all', (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify([]),
+			}),
+		);
 		await page.route('**/api/v1/categories**', (route) =>
 			route.fulfill({
 				status: 200,
@@ -131,6 +150,13 @@ test.describe('Storefront M1–M3 Layout, Branding & Home Page', () => {
 				status: 200,
 				contentType: 'application/json',
 				body: JSON.stringify(MOCK_FEATURED_PRODUCTS),
+			}),
+		);
+		await page.route('**/api/v1/products?**', (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify(MOCK_PAGINATED_PRODUCTS),
 			}),
 		);
 		await page.route('**/api/v1/banners/active', (route) =>
@@ -161,7 +187,6 @@ test.describe('Storefront M1–M3 Layout, Branding & Home Page', () => {
 
 		await page.goto('/');
 
-		// Global landmarks & all 5 homepage sections
 		await expect(page.getByRole('banner')).toBeVisible();
 		await expect(page.locator('main#main-content')).toBeVisible();
 		await expect(page.getByRole('contentinfo')).toBeVisible();
@@ -203,6 +228,25 @@ test.describe('Storefront M1–M3 Layout, Branding & Home Page', () => {
 		await searchInput.fill('piano');
 		await searchInput.press('Enter');
 		await expect(page).toHaveURL(/\/search\?q=piano/);
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: /Search results for "piano"/i,
+			}),
+		).toBeVisible();
+
+		// Catalog filtering, sorting & pagination URL sync
+		await page.goto('/products');
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: /Musical Instruments & Studio Gear/i,
+			}),
+		).toBeVisible();
+		await page.getByLabel('Sort by').selectOption('price-asc');
+		await expect(page).toHaveURL(/sort=price-asc/);
+		await page.getByRole('button', { name: 'Page 2' }).click();
+		await expect(page).toHaveURL(/page=2/);
 
 		// Tablet & Mobile viewport responsiveness without overflow
 		for (const viewport of [

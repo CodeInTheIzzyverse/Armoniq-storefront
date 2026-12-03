@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { CategoriesDirectory } from '@/components/Catalog';
 
-export default function Page() {
+export default function CategoriesPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Catalog"
-			title="Categories"
-			description="Browse instrument categories (scheduled for Milestone 4)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<CategoriesDirectory />
+		</main>
 	);
 }
