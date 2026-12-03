@@ -153,7 +153,7 @@ The Storefront also requires access to a running/deployed Armoniq API.
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/Isa-Bedoya-UdeA/Armoniq-storefront.git
+git clone https://github.com/CodeInTheIzzyverse/Armoniq-storefront.git
 cd Armoniq-storefront
 ```
 
@@ -185,10 +185,10 @@ Relevant integrations include:
 
 For backend-related configuration, consult the API documentation:
 
-- [`docs/API.md`](https://github.com/Isa-Bedoya-UdeA/Armoniq-api/blob/main/docs/API.md)
-- [`docs/AUTHENTICATION.md`](https://github.com/Isa-Bedoya-UdeA/Armoniq-api/blob/main/docs/AUTHENTICATION.md)
-- [`docs/SECURITY.md`](https://github.com/Isa-Bedoya-UdeA/Armoniq-api/blob/main/docs/SECURITY.md)
-- [`docs/DEPLOYMENT.md`](https://github.com/Isa-Bedoya-UdeA/Armoniq-api/blob/main/docs/DEPLOYMENT.md)
+- [`docs/API.md`](https://github.com/CodeInTheIzzyverse/Armoniq-api/blob/main/docs/API.md)
+- [`docs/AUTHENTICATION.md`](https://github.com/CodeInTheIzzyverse/Armoniq-api/blob/main/docs/AUTHENTICATION.md)
+- [`docs/SECURITY.md`](https://github.com/CodeInTheIzzyverse/Armoniq-api/blob/main/docs/SECURITY.md)
+- [`docs/DEPLOYMENT.md`](https://github.com/CodeInTheIzzyverse/Armoniq-api/blob/main/docs/DEPLOYMENT.md)
 
 ### Run the Application
 
