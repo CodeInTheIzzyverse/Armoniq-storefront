@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { CartPageView } from '@/components/Cart';
 
-export default function Page() {
+export default function CartPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Shopping"
-			title="Shopping Cart"
-			description="Review items and proceed to checkout (scheduled for Milestone 6)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<CartPageView />
+		</main>
 	);
 }

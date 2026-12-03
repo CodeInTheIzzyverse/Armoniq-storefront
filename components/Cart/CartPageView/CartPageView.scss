@@ -1,0 +1,109 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+@layer components {
+	.sf-cart-header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: $space-4;
+		margin-block-end: $space-6;
+
+		@include respond-to('sm') {
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: space-between;
+		}
+	}
+
+	.sf-cart-header__back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-block-end: $space-2;
+		font-size: 0.86rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.sf-cart-header__title {
+		margin: 0;
+	}
+
+	.sf-cart-header__clear-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-block-size: 40px;
+		padding-inline: $space-4;
+		border-radius: $radius-pill;
+		border: 1px solid var(--border-strong);
+		background-color: var(--surface-card);
+		color: var(--text-secondary);
+		font-size: 0.84rem;
+		font-weight: 700;
+
+		&:hover {
+			border-color: var(--status-danger);
+			color: var(--status-danger);
+		}
+	}
+
+	.sf-cart-header__clear-btn--confirm {
+		border-color: var(--status-danger);
+		background-color: rgba(239, 68, 68, 0.14);
+		color: var(--status-danger);
+	}
+
+	.sf-cart-banner {
+		display: flex;
+		align-items: flex-start;
+		gap: $space-3;
+		padding: $space-4 $space-5;
+		margin-block-end: $space-5;
+		border-radius: $radius-xl;
+		background-color: rgba(245, 158, 11, 0.12);
+		border: 1px solid rgba(245, 158, 11, 0.38);
+		color: var(--status-warning);
+
+		svg {
+			flex-shrink: 0;
+			margin-block-start: 0.15rem;
+		}
+	}
+
+	.sf-cart-banner__title {
+		margin: 0;
+		font-size: 0.92rem;
+		font-weight: 800;
+		color: inherit;
+	}
+
+	.sf-cart-banner__copy {
+		margin: 0.2rem 0 0;
+		font-size: 0.84rem;
+		color: var(--text-secondary);
+	}
+
+	.sf-cart-layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $space-6;
+
+		@include respond-to('lg') {
+			grid-template-columns: minmax(0, 1.6fr) 22rem;
+			align-items: start;
+		}
+	}
+
+	.sf-cart-list {
+		display: flex;
+		flex-direction: column;
+		gap: $space-4;
+	}
+}

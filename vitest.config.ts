@@ -21,6 +21,7 @@ export default defineConfig({
 			include: [
 				'constants/navigation.ts',
 				'hooks/useAuth.ts',
+				'hooks/useCart.ts',
 				'hooks/useCatalog.ts',
 				'hooks/useHomeData.ts',
 				'hooks/useProductDetail.ts',
@@ -34,6 +35,7 @@ export default defineConfig({
 				'lib/utils.ts',
 				'services/api/api-error.ts',
 				'services/api/auth.api.ts',
+				'services/api/cart.api.ts',
 				'services/api/catalog.api.ts',
 				'services/api/client.ts',
 				'services/api/home.api.ts',
@@ -41,6 +43,7 @@ export default defineConfig({
 				'services/api/settings.api.ts',
 				'store/**/*.ts',
 				'components/Auth/**/*.tsx',
+				'components/Cart/**/*.tsx',
 				'components/Catalog/**/*.tsx',
 				'components/Home/**/*.tsx',
 				'components/Layout/**/*.tsx',

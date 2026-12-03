@@ -272,6 +272,23 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 			page.getByRole('link', { name: /Shopping cart \(1 items\)/i }),
 		).toBeVisible();
 
+		// Shopping Cart Page (M6)
+		await page.goto('/cart');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Shopping Cart' }),
+		).toBeVisible();
+		await expect(
+			page.getByText('Fender Player Stratocaster'),
+		).toBeVisible();
+		await page
+			.getByRole('button', {
+				name: 'Increase quantity for Fender Player Stratocaster',
+			})
+			.click();
+		await expect(
+			page.getByRole('link', { name: /Shopping cart \(2 items\)/i }),
+		).toBeVisible();
+
 		// Desktop search navigates to /search?q=...
 		const searchInput = page.getByLabel(
 			/Search musical instruments and studio gear/i,

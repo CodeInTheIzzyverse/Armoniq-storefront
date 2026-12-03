@@ -4,8 +4,10 @@ import { type ReactNode, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import { authApi } from '@/services/api/auth.api';
+import { cartApi, mapServerCartItems } from '@/services/api/cart.api';
 import { registerApiClientAuthCallbacks } from '@/services/api/client';
 import { useAuthStore } from '@/store/auth.store';
+import { useCartStore } from '@/store/cart.store';
 import { useUiStore } from '@/store/ui.store';
 import { QueryProvider } from './QueryProvider';
 import './StorefrontProviders.scss';
@@ -20,11 +22,52 @@ function StorefrontRuntimeEffects() {
 	const addToast = useUiStore((state) => state.addToast);
 
 	const authStatus = useAuthStore((state) => state.status);
+	const authUserId = useAuthStore((state) => state.user?.id);
 	const sessionExpiresAt = useAuthStore((state) => state.sessionExpiresAt);
 	const setSession = useAuthStore((state) => state.setSession);
 	const markSessionExpired = useAuthStore(
 		(state) => state.markSessionExpired,
 	);
+	const setCartItems = useCartStore((state) => state.setItems);
+
+	// Persist & merge guest cart with authenticated server cart on sign-in
+	useEffect(() => {
+		if (authStatus !== 'authenticated' || !authUserId) {
+			return;
+		}
+		let active = true;
+		const syncCart = async () => {
+			try {
+				const guestItems = useCartStore.getState().items;
+				const serverCart = await cartApi.getCart();
+				const serverIds = new Set(
+					serverCart.items.map((item) => item.productId),
+				);
+				let latest = serverCart;
+				for (const guest of guestItems) {
+					if (!serverIds.has(guest.productId) && guest.quantity > 0) {
+						try {
+							latest = await cartApi.addItem(
+								guest.productId,
+								guest.quantity,
+							);
+						} catch {
+							// Ignore unavailable guest items
+						}
+					}
+				}
+				if (active) {
+					setCartItems(mapServerCartItems(latest.items));
+				}
+			} catch {
+				// Keep local cart intact if server sync is temporarily unavailable
+			}
+		};
+		void syncCart();
+		return () => {
+			active = false;
+		};
+	}, [authStatus, authUserId, setCartItems]);
 
 	useEffect(() => {
 		const root = document.documentElement;
