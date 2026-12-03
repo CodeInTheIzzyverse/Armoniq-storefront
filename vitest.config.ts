@@ -20,6 +20,7 @@ export default defineConfig({
 			reporter: ['text', 'json', 'html', 'lcov'],
 			include: [
 				'constants/navigation.ts',
+				'hooks/useAccount.ts',
 				'hooks/useAuth.ts',
 				'hooks/useCart.ts',
 				'hooks/useCatalog.ts',
@@ -35,6 +36,7 @@ export default defineConfig({
 				'lib/query-client.ts',
 				'lib/query-keys.ts',
 				'lib/utils.ts',
+				'services/api/account.api.ts',
 				'services/api/api-error.ts',
 				'services/api/auth.api.ts',
 				'services/api/cart.api.ts',
@@ -45,6 +47,7 @@ export default defineConfig({
 				'services/api/product-detail.api.ts',
 				'services/api/settings.api.ts',
 				'store/**/*.ts',
+				'components/Account/**/*.tsx',
 				'components/Auth/**/*.tsx',
 				'components/Cart/**/*.tsx',
 				'components/Catalog/**/*.tsx',

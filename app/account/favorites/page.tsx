@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { FavoritesView } from '@/components/Account';
 
-export default function Page() {
+export default function AccountFavoritesPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="Account Favorites"
-			description="Manage saved favorite instruments (scheduled for Milestone 9)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<FavoritesView inAccountShell />
+		</main>
 	);
 }

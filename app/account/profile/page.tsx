@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { ProfileManagementView } from '@/components/Account';
 
-export default function Page() {
+export default function AccountProfilePage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="Profile"
-			description="Manage your profile details (scheduled for Milestone 9)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<ProfileManagementView />
+		</main>
 	);
 }

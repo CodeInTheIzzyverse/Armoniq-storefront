@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { AddressManagementView } from '@/components/Account';
 
-export default function Page() {
+export default function AccountAddressesPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="Saved Addresses"
-			description="Manage delivery addresses and map pins (scheduled for Milestone 9)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<AddressManagementView />
+		</main>
 	);
 }

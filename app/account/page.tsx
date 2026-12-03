@@ -1,11 +1,9 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { AccountDashboardView } from '@/components/Account';
 
-export default function Page() {
+export default function AccountPage() {
 	return (
-		<RoutePlaceholder
-			eyebrow="Account"
-			title="My Account"
-			description="Customer account dashboard (scheduled for Milestone 9)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<AccountDashboardView />
+		</main>
 	);
 }

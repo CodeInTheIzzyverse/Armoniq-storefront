@@ -359,6 +359,16 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 			page.getByRole('heading', { level: 1, name: 'Order Confirmed' }),
 		).toBeVisible();
 
+		// Customer Account & Favorites (M9)
+		await page.goto('/favorites');
+		await expect(
+			page.getByRole('heading', { level: 1, name: 'Favorites' }),
+		).toBeVisible();
+		await page.goto('/account');
+		await expect(
+			page.getByText('Sign in to access your account'),
+		).toBeVisible();
+
 		// Tablet & Mobile viewport responsiveness without overflow
 		for (const viewport of [
 			{ width: 768, height: 1024 },
