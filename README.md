@@ -252,10 +252,6 @@ Backend documentation is maintained in the API repository.
 
 ![Orders mobile](docs/assets/screenshots/orders-mobile.png)
 
-## Demo
-
-![Storefront demo](docs/assets/demo/storefront-demo.mp4)
-
 ## Development
 
 Development is managed through GitHub using:
