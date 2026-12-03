@@ -1,11 +1,15 @@
-import { RoutePlaceholder } from '@/components/Layout/RoutePlaceholder/RoutePlaceholder';
+import { ProductDetailView } from '@/components/Products';
 
-export default function Page() {
+export default async function ProductDetailPage({
+	params,
+}: {
+	params: Promise<{ slug: string }>;
+}) {
+	const { slug } = await params;
+
 	return (
-		<RoutePlaceholder
-			eyebrow="Catalog"
-			title="Product Details"
-			description="Detailed instrument view and reviews (scheduled for Milestone 5)."
-		/>
+		<main id="main-content" tabIndex={-1}>
+			<ProductDetailView slug={slug} />
+		</main>
 	);
 }

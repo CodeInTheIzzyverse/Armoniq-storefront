@@ -152,6 +152,57 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 				body: JSON.stringify(MOCK_FEATURED_PRODUCTS),
 			}),
 		);
+		await page.route('**/api/v1/products/slug/fender-player-stratocaster', (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({
+					...MOCK_FEATURED_PRODUCTS[0],
+					specifications: { brand: 'Fender', frets: 22 },
+				}),
+			}),
+		);
+		await page.route('**/api/v1/reviews/products/prod-1/summary', (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({
+					averageRating: 4.8,
+					totalReviews: 1,
+					distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 1 },
+				}),
+			}),
+		);
+		await page.route('**/api/v1/reviews/products/prod-1**', (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify({
+					data: [
+						{
+							id: 'rev-1',
+							userId: 'u-1',
+							productId: 'prod-1',
+							rating: 5,
+							title: 'Amazing Stratocaster',
+							comment: 'Great tone out of the box.',
+							isApproved: true,
+							author: { id: 'u-1', firstName: 'Carlos', lastName: 'Santana' },
+							createdAt: '2026-11-30T12:00:00.000Z',
+							updatedAt: '2026-11-30T12:00:00.000Z',
+						},
+					],
+					meta: {
+						page: 1,
+						limit: 6,
+						total: 1,
+						pages: 1,
+						hasNextPage: false,
+						hasPreviousPage: false,
+					},
+				}),
+			}),
+		);
 		await page.route('**/api/v1/products?**', (route) =>
 			route.fulfill({
 				status: 200,
@@ -247,6 +298,19 @@ test.describe('Storefront M1–M4 Layout, Home & Product Catalog', () => {
 		await expect(page).toHaveURL(/sort=price-asc/);
 		await page.getByRole('button', { name: 'Page 2' }).click();
 		await expect(page).toHaveURL(/page=2/);
+
+		// Product Details Page (M5)
+		await page.goto('/products/fender-player-stratocaster');
+		await expect(
+			page.getByRole('heading', {
+				level: 1,
+				name: 'Fender Player Stratocaster',
+			}),
+		).toBeVisible();
+		await expect(
+			page.getByRole('heading', { name: 'Technical Specifications' }),
+		).toBeVisible();
+		await expect(page.getByText('Amazing Stratocaster')).toBeVisible();
 
 		// Tablet & Mobile viewport responsiveness without overflow
 		for (const viewport of [

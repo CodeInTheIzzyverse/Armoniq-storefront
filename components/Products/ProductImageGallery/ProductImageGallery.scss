@@ -1,0 +1,122 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+@layer components {
+	.sf-gallery {
+		display: flex;
+		flex-direction: column;
+		gap: $space-4;
+	}
+
+	.sf-gallery__stage {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		border-radius: $radius-2xl;
+		border: 1px solid var(--border-subtle);
+		background-color: var(--surface-card);
+		overflow: clip;
+		box-shadow: var(--shadow-md);
+	}
+
+	.sf-gallery__main-image {
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+
+	.sf-gallery__fallback {
+		inline-size: 100%;
+		block-size: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: $space-3;
+		padding: $space-6;
+		text-align: center;
+		background-image: var(--gradient-brand-soft);
+		color: var(--color-accent);
+		font-weight: 700;
+	}
+
+	.sf-gallery__nav-btn {
+		position: absolute;
+		inset-block-start: 50%;
+		transform: translateY(-50%);
+		@include interactive-target(42px);
+		@include flex-center;
+		border-radius: $radius-pill;
+		border: 1px solid rgba(255, 255, 255, 0.28);
+		background-color: rgba(15, 23, 42, 0.72);
+		color: #ffffff;
+		backdrop-filter: blur(8px);
+		transition: background-color $duration-fast $ease-standard;
+
+		&:hover {
+			background-color: rgba(79, 70, 229, 0.88);
+		}
+	}
+
+	.sf-gallery__nav-btn--prev {
+		inset-inline-start: $space-3;
+	}
+
+	.sf-gallery__nav-btn--next {
+		inset-inline-end: $space-3;
+	}
+
+	.sf-gallery__counter {
+		position: absolute;
+		inset-block-end: $space-3;
+		inset-inline-end: $space-3;
+		padding: 0.25rem 0.65rem;
+		border-radius: $radius-pill;
+		background-color: rgba(15, 23, 42, 0.75);
+		color: #f8fafc;
+		font-size: 0.76rem;
+		font-weight: 700;
+	}
+
+	.sf-gallery__thumbs {
+		display: flex;
+		gap: $space-3;
+		overflow-x: auto;
+		padding-block-end: 0.25rem;
+	}
+
+	.sf-gallery__thumb {
+		position: relative;
+		inline-size: 4.75rem;
+		block-size: 4.75rem;
+		padding: 0;
+		flex-shrink: 0;
+		border-radius: $radius-md;
+		border: 2px solid var(--border-subtle);
+		background-color: var(--surface-muted);
+		color: var(--color-accent);
+		overflow: clip;
+		@include flex-center;
+		transition: border-color $duration-fast $ease-standard;
+
+		&:hover {
+			border-color: var(--border-strong);
+		}
+
+		&[aria-current='true'] {
+			border-color: var(--color-accent);
+			box-shadow: var(--shadow-glow);
+		}
+
+		@media (forced-colors: active) {
+			&[aria-current='true'] {
+				border-color: Highlight;
+			}
+		}
+	}
+
+	.sf-gallery__thumb-img {
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+}
