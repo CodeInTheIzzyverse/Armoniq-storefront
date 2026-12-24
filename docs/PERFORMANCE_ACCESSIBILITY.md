@@ -47,7 +47,7 @@ This document summarizes the performance, image optimization, data fetching, Cor
 
 | Metric | Target | Implemented Safeguards |
 | --- | --- | --- |
-| **LCP** (Largest Contentful Paint) | `< 2.5s` | `next/font/google` with `display: 'swap'`, `fetchPriority="high"` on hero & article cover images, AVIF/WebP + Cloudinary `f_auto,q_auto`. |
+| **LCP** (Largest Contentful Paint) | `< 2.5s` | Self-hosted Plus Jakarta Sans and JetBrains Mono via `next/font/local` with `display: 'swap'`, `fetchPriority="high"` on hero & article cover images, AVIF/WebP + Cloudinary `f_auto,q_auto`. |
 | **INP** (Interaction to Next Paint) | `< 200ms` | React 19 compiler-clean components, optimistic cart/favorites updates via Zustand, `keepPreviousData` on catalog/blog pagination, zero main-thread blocking loops. |
 | **CLS** (Cumulative Layout Shift) | `< 0.1` | Explicit `aspect-ratio` on all media cards and hero/article covers, skeleton placeholders matching card dimensions, `content-visibility: auto` + `contain-intrinsic-size` on below-the-fold home sections. |
 | **Smooth Scroll Safety** | Clean transitions | `data-scroll-behavior="smooth"` on `<html>` (`app/layout.tsx`) prevents Next.js route transition scroll-behavior warnings. |
