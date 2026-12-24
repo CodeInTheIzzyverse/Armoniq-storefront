@@ -7,7 +7,8 @@
 **Status:** Production Ready  
 **Platform:** Web Application  
 **Language:** TypeScript  
-**Repository:** [GitHub](https://github.com/CodeInTheIzzyverse/Armoniq-storefront) · **Production:** [armoniq-store.vercel.app](https://armoniq-store.vercel.app/)
+**Repository:** [GitHub](https://github.com/CodeInTheIzzyverse/Armoniq-storefront)  
+**Production:** [armoniq-store.vercel.app](https://armoniq-store.vercel.app/)
 
 ## Overview
 
