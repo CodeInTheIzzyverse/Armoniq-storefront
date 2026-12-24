@@ -38,8 +38,8 @@ Open `http://localhost:3000`.
 
 | Variable | Required | Type in Vercel | Default | Example (Production) | Purpose |
 | --- | --- | --- | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | **Yes** | Config | `http://localhost:4000` | `https://api.armoniq.com` | Base origin of the Armoniq API (automatically normalized to `/api/v1`) |
-| `NEXT_PUBLIC_APP_URL` | **Yes** | Config | `http://localhost:3000` | `https://armoniq-storefront.vercel.app` | Canonical Storefront URL used for metadata and payment redirects |
+| `NEXT_PUBLIC_API_URL` | **Yes** | Config | `http://localhost:4000` | `https://armoniq-api.onrender.com` | Base origin of the Armoniq API (automatically normalized to `/api/v1`) |
+| `NEXT_PUBLIC_APP_URL` | **Yes** | Config | `http://localhost:3000` | `https://armoniq-store.vercel.app` | Canonical Storefront URL used for metadata and payment redirects |
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Recommended | Config | — | `AIza...` | Public Google Maps JS key (HTTP referrer-restricted to your Vercel domain) |
 | `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` | Optional | Config | — | `DEMO_MAP_ID` or custom Map ID | Google Maps Vector Map ID for interactive address picker |
 | `NEXT_PUBLIC_WOMPI_PUBLIC_KEY` | Recommended | Config | — | `pub_test_...` / `pub_prod_...` | Wompi public key for client checkout metadata |
@@ -52,10 +52,10 @@ In your deployed **Armoniq API** environment variables:
 
 1. **`FRONTEND_URLS`** *(CRITICAL)*: Must include **both** the Storefront URL and the Admin URL separated by a comma, with **no trailing slashes**:
    ```text
-   FRONTEND_URLS=https://armoniq-storefront.vercel.app,https://armoniq-admin.vercel.app
+   FRONTEND_URLS=https://armoniq-store.vercel.app,https://armoniq-admin.vercel.app
    ```
    - The API CORS whitelist parses `FRONTEND_URLS` so both apps can send `withCredentials: true` requests.
-   - `resolveFrontendUrlForRole()` routes `CLIENT` verification & password-reset emails to the non-admin URL (`https://armoniq-storefront.vercel.app/verify-email?...` and `/reset-password?...`), while routing `ADMIN` emails to the URL containing `admin`.
+   - `resolveFrontendUrlForRole()` routes `CLIENT` verification and password-reset emails to `https://armoniq-store.vercel.app/verify-email?...` and `/reset-password?...`, while routing `ADMIN` emails to the URL containing `admin`.
 2. **`NODE_ENV=production`** & **`TRUST_PROXY=true`**: Ensures cookies are set with `HttpOnly; Secure; SameSite=None` for cross-origin Vercel ↔ API auth and accurate rate-limiting behind reverse proxies.
 3. **Email Provider**: Configure either `GAS_MAIL_WEBHOOK_URL` + `GAS_MAIL_WEBHOOK_SECRET` (Google Apps Script webhook) or `RESEND_API_KEY` + `MAIL_FROM` + `MAIL_FROM_NAME`.
 4. **Wompi & Google Maps**: Configure `WOMPI_*` and `GOOGLE_MAPS_API_KEY` on the API server.
@@ -95,7 +95,7 @@ Allows manual `workflow_dispatch` preview or production deployments using `VERCE
    - **Node.js Version:** `24.x` (Project Settings → General)
 4. Add the `NEXT_PUBLIC_*` environment variables in **Project Settings → Environment Variables** for Production and Preview.
 5. Click **Deploy**.
-6. Copy the resulting production URL (e.g. `https://armoniq-storefront.vercel.app`), update `NEXT_PUBLIC_APP_URL` if needed, and add it to the **Armoniq API** `FRONTEND_URLS` variable (then redeploy the API).
+6. The production Storefront URL is `https://armoniq-store.vercel.app`. Keep `NEXT_PUBLIC_APP_URL` and the API's `FRONTEND_URLS` aligned with this URL.
 7. Restrict your Google Maps browser API key in Google Cloud Console to allow `https://<your-vercel-domain>/*`.
 
 ### Option B — Vercel CLI

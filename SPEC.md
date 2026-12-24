@@ -305,40 +305,13 @@ The MVP includes:
 - CI/CD.
 - Vercel deployment.
 
-## 7. Important Features
+## 7. Scope Completion
 
-If time allows, prioritize:
+The feature set listed in Section 6 defines the completed Storefront scope. This specification does not track additional planned features.
 
-- Advanced product filtering.
-- Improved product search.
-- Product recommendations.
-- Recently viewed products.
-- Rich product image gallery.
-- Optimistic UI for favorites/cart where safe.
-- Advanced checkout validation.
-- Better account dashboard.
-- Improved blog navigation.
-- SEO metadata.
-- Performance optimization.
+## 8. Additional Work
 
-## 8. Stretch Features
-
-Optional enhancements:
-
-- Product comparison.
-- Product variants.
-- Wishlist improvements.
-- Coupon system.
-- Gift cards.
-- Product recommendations.
-- Recently viewed products.
-- Customer notifications.
-- Multiple currencies.
-- Multiple languages.
-- Advanced search.
-- Reviews with media.
-- Back-in-stock notifications.
-- Loyalty features.
+No additional enhancement backlog is maintained for this completed application.
 
 ## 9. Out of Scope
 
@@ -376,7 +349,7 @@ Optional enhancements:
 - All services must remain within free-tier or sandbox limits.
 - Testing must use Vitest, Testing Library, and Playwright.
 - CI/CD must use GitHub Actions.
-- Planned deployment platform: Vercel.
+- Production deployment platform: Vercel.
 
 ## 11. Technology Stack
 
@@ -417,7 +390,7 @@ The application must maintain separation between:
 - Styles.
 - Tests.
 
-The intended structure includes:
+The implemented structure includes:
 
 - `app/` for routes and pages.
 - `components/` for reusable UI and feature components.
@@ -507,7 +480,7 @@ Frontend testing must use:
 - Testing Library User Event.
 - Playwright.
 
-Testing should cover:
+Automated testing covers:
 
 - UI components.
 - Forms.

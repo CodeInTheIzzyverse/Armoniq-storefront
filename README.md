@@ -7,7 +7,7 @@
 **Status:** Production Ready  
 **Platform:** Web Application  
 **Language:** TypeScript  
-**Repository:** [GitHub](https://github.com/CodeInTheIzzyverse/Armoniq-storefront)
+**Repository:** [GitHub](https://github.com/CodeInTheIzzyverse/Armoniq-storefront) · **Production:** [armoniq-store.vercel.app](https://armoniq-store.vercel.app/)
 
 ## Overview
 
@@ -295,7 +295,7 @@ The Storefront uses:
 - Testing Library User Event.
 - Playwright.
 
-Testing should cover:
+Automated tests cover:
 
 - UI components.
 - Forms.
@@ -318,11 +318,11 @@ pnpm test
 pnpm build
 ```
 
-Critical customer journeys should have Playwright E2E coverage.
+Critical customer journeys have Playwright E2E coverage.
 
 ## CI/CD
 
-GitHub Actions should validate:
+The GitHub Actions workflow validates:
 
 1. Dependency installation.
 2. Linting.
@@ -379,7 +379,7 @@ Accessibility includes:
 
 ## Deployment
 
-The Storefront is intended to be independently deployed on Vercel.
+The Storefront is deployed independently on Vercel at [armoniq-store.vercel.app](https://armoniq-store.vercel.app/).
 
 Deployment configuration and environment requirements are documented in the project documentation and the API repository.
 
